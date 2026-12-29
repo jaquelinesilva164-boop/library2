@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shelf of Years</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #37352f;
+      --muted: #787774;
+      --shelf-line: #2f2f2f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .shelf-section {
+      margin-bottom: 36px;
+    }
+
+    .year-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Container com rolagem horizontal suave se houver muitos livros */
+    .shelf-wrapper {
+      overflow-x: auto;
+      padding-top: 24px; /* espaço para o livro subir no hover */
+      padding-bottom: 6px;
+    }
+
+    .shelf {
+      display: flex;
+      align-items: flex-end; /* alinha todos pela base */
+      gap: 2px;
+      border-bottom: 2px solid var(--shelf-line);
+      min-height: 155px;
+      padding-left: 2px;
+      padding-right: 12px;
+    }
+
+    .book {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform-origin: bottom center;
+      border-radius: 2px 2px 0 0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.14), inset 2px 0 3px rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 6px 2px;
+    }
+
+    .book:hover {
+      transform: translateY(-10px) scale(1.03);
+      z-index: 10;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      filter: brightness(1.04);
+    }
+
+    .book-title {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-height: 100%;
+    }
+
+    /* Detalhe sutil no rodapé da lombada */
+    .book::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .shelf-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .shelf-meta span {
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* Card flutuante ao passar o mouse */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(30, 30, 30, 0.94);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 100;
+      max-width: 220px;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    // EDITE SEUS LIVROS AQUI
+    const shelves = [
+      {
+        year: "2026",
+        goal: 12,
+        books: [
+          { title: "QualityLand", author: "Marc-Uwe Kling", pages: 384, height: 142, bg: "#f4d03f", color: "#1c1c1c", date: "Out 2026" },
+          { title: "Duna", author: "Frank Herbert", pages: 680, height: 150, bg: "#e67e22", color: "#ffffff", date: "Set 2026" },
+          { title: "1984", author: "George Orwell", pages: 328, height: 132, bg: "#c0392b", color: "#ffffff", date: "Ago 2026" },
+          { title: "O Hobbit", author: "J.R.R. Tolkien", pages: 336, height: 136, bg: "#27ae60", color: "#ffffff", date: "Jul 2026" },
+          { title: "Neuromancer", author: "William Gibson", pages: 320, height: 130, bg: "#2980b9", color: "#ffffff", date: "Jun 2026" },
+          { title: "Fundação", author: "Isaac Asimov", pages: 296, height: 128, bg: "#8e44ad", color: "#ffffff", date: "Mai 2026" },
+          { title: "Sapiens", author: "Yuval Noah Harari", pages: 464, height: 146, bg: "#f5f5f0", color: "#2c3e50", date: "Abr 2026" },
+          { title: "A Revolução dos Bichos", author: "George Orwell", pages: 152, height: 124, bg: "#16a085", color: "#ffffff", date: "Mar 2026" }
+        ]
+      },
+      {
+        year: "2025",
+        goal: 10,
+        books: [
+          { title: "Fahrenheit 451", author: "Ray Bradbury", pages: 216, height: 130, bg: "#d35400", color: "#ffffff", date: "Nov 2025" },
+          { title: "O Guia do Mochileiro", author: "Douglas Adams", pages: 208, height: 126, bg: "#3498db", color: "#ffffff", date: "Set 2025" },
+          { title: "Admirável Mundo Novo", author: "Aldous Huxley", pages: 312, height: 138, bg: "#ecf0f1", color: "#1a252f", date: "Jul 2025" },
+          { title: "Solaris", author: "Stanisław Lem", pages: 288, height: 134, bg: "#f1c40f", color: "#222222", date: "Mai 2025" }
+        ]
+      }
+    ];
+
+    const app = document.getElementById("app");
+    const tooltip = document.getElementById("tooltip");
+
+    shelves.forEach((shelf) => {
+      const section = document.createElement("div");
+      section.className = "shelf-section";
+
+      const yearTitle = document.createElement("div");
+      yearTitle.className = "year-title";
+      yearTitle.textContent = shelf.year;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "shelf-wrapper";
+
+      const shelfEl = document.createElement("div");
+      shelfEl.className = "shelf";
+
+      shelf.books.forEach((book) => {
+        const el = document.createElement("div");
+        el.className = "book";
+
+        // Calcula a espessura proporcional ao número de páginas (mín 16px, máx 40px)
+        const width = Math.max(16, Math.min(40, Math.round(book.pages / 14)));
+        el.style.width = `${width}px`;
+        el.style.height = `${book.height || 135}px`;
+        el.style.backgroundColor = book.bg;
+        el.style.color = book.color;
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "book-title";
+        titleEl.textContent = book.title;
+        el.appendChild(titleEl);
+
+        // Eventos do tooltip flutuante
+        el.addEventListener("mouseenter", (e) => {
+          tooltip.innerHTML = `
+            <strong>${book.title}</strong>
+            ${book.author}<br/>
+            ${book.pages} págs • ${book.date}
+          `;
+          tooltip.classList.add("visible");
+          moveTooltip(e);
+        });
+
+        el.addEventListener("mousemove", moveTooltip);
+        el.addEventListener("mouseleave", () => {
+          tooltip.classList.remove("visible");
+        });
+
+        shelfEl.appendChild(el);
+      });
+
+      const count = shelf.books.length;
+      const pct = shelf.goal ? Math.round((count / shelf.goal) * 100) : 0;
+
+      const meta = document.createElement("div");
+      meta.className = "shelf-meta";
+      meta.innerHTML = `<strong>${count} livros</strong> <span>(${shelf.goal} meta · ${pct}%)</span>`;
+
+      wrapper.appendChild(shelfEl);
+      section.appendChild(yearTitle);
+      section.appendChild(wrapper);
+      section.appendChild(meta);
+      app.appendChild(section);
+    });
+
+    function moveTooltip(e) {
+      const offset = 14;
+      let x = e.clientX + offset;
+      let y = e.clientY + offset;
+
+      if (x + tooltip.offsetWidth > window.innerWidth) {
+        x = e.clientX - tooltip.offsetWidth - offset;
+      }
+      if (y + tooltip.offsetHeight > window.innerHeight) {
+        y = e.clientY - tooltip.offsetHeight - offset;
+      }
+
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+  </script>
+</body>
+</html>
