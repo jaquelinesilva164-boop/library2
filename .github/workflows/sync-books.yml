@@ -34,6 +34,27 @@ jobs:
               return "jpg";
             }
 
+            function extractImageUrl(props) {
+              const candidates = [
+                props.Lombada,
+                props.lombada,
+                props.Capa,
+                props.Cover,
+                ...Object.values(props).filter(p => p && p.type === "files")
+              ];
+
+              for (const prop of candidates) {
+                if (!prop) continue;
+                if (prop.url) return prop.url;
+                if (Array.isArray(prop.files) && prop.files.length > 0) {
+                  const f = prop.files[0];
+                  if (f.file?.url) return f.file.url;
+                  if (f.external?.url) return f.external.url;
+                }
+              }
+              return "";
+            }
+
             async function downloadCover(url, pageId) {
               if (!url) return "";
               const coversDir = path.join(process.cwd(), "covers");
@@ -41,7 +62,7 @@ jobs:
 
               const res = await fetch(url);
               if (!res.ok) {
-                console.warn(`Falha ao baixar imagem (${res.status}) para ${pageId}`);
+                console.warn(`Falha ao baixar (${res.status}) para ${pageId}`);
                 return "";
               }
 
@@ -52,7 +73,6 @@ jobs:
 
               const arrayBuffer = await res.arrayBuffer();
               fs.writeFileSync(filePath, Buffer.from(arrayBuffer));
-
               return `./covers/${fileName}`;
             }
 
@@ -73,8 +93,14 @@ jobs:
                 process.exit(1);
               }
 
+              if (data.results[0]) {
+                const keys = Object.entries(data.results[0].properties).map(([k, v]) => `${k} (${v.type})`);
+                console.log("Propriedades detectadas:", keys.join(", "));
+              }
+
               const palette = ["#f4d03f", "#e67e22", "#c0392b", "#27ae60", "#2980b9", "#8e44ad", "#16a085", "#d35400", "#3498db"];
               const grouped = {};
+              let downloadedCount = 0;
 
               for (let i = 0; i < data.results.length; i++) {
                 const page = data.results[i];
@@ -115,18 +141,14 @@ jobs:
 
                 const color = props.CorTexto?.rich_text?.[0]?.plain_text || "#ffffff";
 
-                const lombadaProp = props.Lombada || props.Capa || props.Cover;
-                const remoteUrl = lombadaProp?.url
-                  || lombadaProp?.files?.[0]?.file?.url
-                  || lombadaProp?.files?.[0]?.external?.url
-                  || "";
-
+                const remoteUrl = extractImageUrl(props);
                 let cover = "";
                 if (remoteUrl) {
                   try {
                     cover = await downloadCover(remoteUrl, page.id);
+                    if (cover) downloadedCount++;
                   } catch (err) {
-                    console.warn(`Erro ao salvar lombada de "${title}":`, err.message);
+                    console.warn(`Erro ao baixar lombada de "${title}":`, err.message);
                   }
                 }
 
@@ -152,7 +174,7 @@ jobs:
                 }));
 
               fs.writeFileSync("books.json", JSON.stringify(shelves, null, 2));
-              console.log("books.json e lombadas atualizados com sucesso!", shelves.length, "ano(s).");
+              console.log(`books.json gerado! Anos: ${shelves.length} | Imagens baixadas: ${downloadedCount}`);
             }
 
             run();
