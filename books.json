@@ -12,7 +12,7 @@
         "color": "#ffffff",
         "cover": "./covers/444ff646-2984-8119-9750-f17f2e602d4e-spine.jpg",
         "spine": "./covers/444ff646-2984-8119-9750-f17f2e602d4e-spine.jpg",
-        "frontCover": "",
+        "frontCover": "./covers/444ff646-2984-8119-9750-f17f2e602d4e-front.jpg",
         "date": "2026"
       },
       {
@@ -24,7 +24,7 @@
         "color": "#ffffff",
         "cover": "./covers/300ff646-2984-8027-a0ee-e837b1002b7f-spine.png",
         "spine": "./covers/300ff646-2984-8027-a0ee-e837b1002b7f-spine.png",
-        "frontCover": "",
+        "frontCover": "./covers/300ff646-2984-8027-a0ee-e837b1002b7f-front.jpg",
         "date": "2026"
       },
       {
@@ -48,7 +48,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/2e2ff646-2984-81dd-9baf-d7bde3615bbb-front.jpg",
         "date": "2026"
       },
       {
