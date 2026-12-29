@@ -10,7 +10,9 @@
         "height": 124,
         "bg": "#f4d03f",
         "color": "#ffffff",
-        "cover": "./covers/444ff646-2984-8119-9750-f17f2e602d4e.jpg",
+        "cover": "./covers/444ff646-2984-8119-9750-f17f2e602d4e-spine.jpg",
+        "spine": "./covers/444ff646-2984-8119-9750-f17f2e602d4e-spine.jpg",
+        "frontCover": "",
         "date": "2026"
       },
       {
@@ -20,7 +22,9 @@
         "height": 130,
         "bg": "#e67e22",
         "color": "#ffffff",
-        "cover": "",
+        "cover": "./covers/300ff646-2984-8027-a0ee-e837b1002b7f-spine.png",
+        "spine": "./covers/300ff646-2984-8027-a0ee-e837b1002b7f-spine.png",
+        "frontCover": "",
         "date": "2026"
       },
       {
@@ -31,6 +35,8 @@
         "bg": "#c0392b",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2026"
       },
       {
@@ -41,6 +47,8 @@
         "bg": "#27ae60",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2026"
       },
       {
@@ -51,6 +59,8 @@
         "bg": "#2980b9",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "./covers/2e1ff646-2984-811a-aeea-f8f53eb63b0b-front.jpg",
         "date": "2026"
       }
     ]
@@ -67,6 +77,8 @@
         "bg": "#8e44ad",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       },
       {
@@ -77,6 +89,8 @@
         "bg": "#16a085",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       },
       {
@@ -87,6 +101,8 @@
         "bg": "#d35400",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       },
       {
@@ -97,6 +113,8 @@
         "bg": "#3498db",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       },
       {
@@ -107,6 +125,8 @@
         "bg": "#f4d03f",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       },
       {
@@ -117,6 +137,8 @@
         "bg": "#e67e22",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2025"
       }
     ]
@@ -133,6 +155,8 @@
         "bg": "#c0392b",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -143,6 +167,8 @@
         "bg": "#27ae60",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -153,6 +179,8 @@
         "bg": "#2980b9",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -163,6 +191,8 @@
         "bg": "#8e44ad",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -173,6 +203,8 @@
         "bg": "#16a085",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -183,6 +215,8 @@
         "bg": "#d35400",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       },
       {
@@ -193,6 +227,8 @@
         "bg": "#3498db",
         "color": "#ffffff",
         "cover": "",
+        "spine": "",
+        "frontCover": "",
         "date": "2024"
       }
     ]
