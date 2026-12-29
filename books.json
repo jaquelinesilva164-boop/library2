@@ -36,7 +36,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/2e7ff646-2984-81ef-b79e-da3081a301d7-front.jpg",
         "date": "2026"
       },
       {
@@ -78,7 +78,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/1c2ff646-2984-80fa-b308-c729f23b810d-front.jpg",
         "date": "2025"
       },
       {
@@ -90,7 +90,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/1bfff646-2984-8016-86d8-db24de6003fa-front.jpg",
         "date": "2025"
       },
       {
@@ -102,7 +102,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/1bfff646-2984-8030-b6ec-cc13206ee0af-front.jpg",
         "date": "2025"
       },
       {
@@ -114,7 +114,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/1bfff646-2984-80e0-94a1-d107f4a8ead8-front.jpg",
         "date": "2025"
       },
       {
@@ -126,7 +126,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/1bfff646-2984-807b-8fb0-fa03188cc32f-front.jpg",
         "date": "2025"
       },
       {
@@ -156,7 +156,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/65281bed-a466-4b24-b26c-ba1c3b22073f-front.jpg",
         "date": "2024"
       },
       {
@@ -168,11 +168,11 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/fbe6c54a-743d-457a-bd95-ba1ae936205a-front.jpg",
         "date": "2024"
       },
       {
-        "title": "H",
+        "title": "Herdeiro das trevas",
         "author": "",
         "pages": 250,
         "height": 142,
@@ -180,7 +180,7 @@
         "color": "#ffffff",
         "cover": "",
         "spine": "",
-        "frontCover": "",
+        "frontCover": "./covers/26c9ef36-b2a7-4236-abbf-d64d6f9a868c-front.jpg",
         "date": "2024"
       },
       {
