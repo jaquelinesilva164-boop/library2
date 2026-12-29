@@ -68,7 +68,7 @@
       position: relative;
       flex-shrink: 0;
       box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.18), inset 1px 0 2px rgba(255, 255, 255, 0.25);
-      padding: 6px 2px;
+      padding: 0;
       overflow: hidden;
     }
 
@@ -76,6 +76,13 @@
       transform: translateY(-8px);
       box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
       z-index: 2;
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .book-title {
@@ -89,6 +96,7 @@
       max-height: 120px;
       letter-spacing: 0.3px;
       user-select: none;
+      padding: 6px 2px;
     }
 
     .shelf-meta {
@@ -177,16 +185,32 @@
             const el = document.createElement("div");
             el.className = "book";
 
-            const width = Math.max(18, Math.min(42, Math.round((book.pages || 250) / 14)));
+            const width = Math.max(18, Math.min(46, Math.round((book.pages || 250) / 14)));
             el.style.width = `${width}px`;
             el.style.height = `${book.height || 135}px`;
             el.style.backgroundColor = book.bg || "#2980b9";
             el.style.color = book.color || "#ffffff";
 
-            const titleEl = document.createElement("span");
-            titleEl.className = "book-title";
-            titleEl.textContent = book.title || "Sem título";
-            el.appendChild(titleEl);
+            if (book.cover) {
+              const img = document.createElement("img");
+              img.className = "book-cover";
+              img.src = book.cover;
+              img.alt = book.title || "Livro";
+              img.loading = "lazy";
+              img.addEventListener("error", () => {
+                img.remove();
+                const titleEl = document.createElement("span");
+                titleEl.className = "book-title";
+                titleEl.textContent = book.title || "Sem título";
+                el.appendChild(titleEl);
+              });
+              el.appendChild(img);
+            } else {
+              const titleEl = document.createElement("span");
+              titleEl.className = "book-title";
+              titleEl.textContent = book.title || "Sem título";
+              el.appendChild(titleEl);
+            }
 
             el.addEventListener("mouseenter", (e) => {
               tooltip.innerHTML = `
