@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch books and download spines
+      - name: Fetch books and download spines and covers
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
@@ -34,41 +34,31 @@ jobs:
               return "jpg";
             }
 
-            function extractImageUrl(props) {
-              const candidates = [
-                props.Lombada,
-                props.lombada,
-                props.Capa,
-                props.Cover,
-                ...Object.values(props).filter(p => p && p.type === "files")
-              ];
-
-              for (const prop of candidates) {
-                if (!prop) continue;
-                if (prop.url) return prop.url;
-                if (Array.isArray(prop.files) && prop.files.length > 0) {
-                  const f = prop.files[0];
-                  if (f.file?.url) return f.file.url;
-                  if (f.external?.url) return f.external.url;
-                }
+            function getUrlFromProp(prop) {
+              if (!prop) return "";
+              if (prop.url) return prop.url;
+              if (Array.isArray(prop.files) && prop.files.length > 0) {
+                const f = prop.files[0];
+                if (f.file?.url) return f.file.url;
+                if (f.external?.url) return f.external.url;
               }
               return "";
             }
 
-            async function downloadCover(url, pageId) {
+            async function downloadImage(url, pageId, suffix) {
               if (!url) return "";
               const coversDir = path.join(process.cwd(), "covers");
               fs.mkdirSync(coversDir, { recursive: true });
 
               const res = await fetch(url);
               if (!res.ok) {
-                console.warn(`Falha ao baixar (${res.status}) para ${pageId}`);
+                console.warn(`Falha ao baixar ${suffix} (${res.status}) para ${pageId}`);
                 return "";
               }
 
               const ext = extFromUrlOrType(url, res.headers.get("content-type") || "");
               const safeId = pageId.replace(/[^a-zA-Z0-9_-]/g, "");
-              const fileName = `${safeId}.${ext}`;
+              const fileName = `${safeId}-${suffix}.${ext}`;
               const filePath = path.join(coversDir, fileName);
 
               const arrayBuffer = await res.arrayBuffer();
@@ -93,14 +83,10 @@ jobs:
                 process.exit(1);
               }
 
-              if (data.results[0]) {
-                const keys = Object.entries(data.results[0].properties).map(([k, v]) => `${k} (${v.type})`);
-                console.log("Propriedades detectadas:", keys.join(", "));
-              }
-
               const palette = ["#f4d03f", "#e67e22", "#c0392b", "#27ae60", "#2980b9", "#8e44ad", "#16a085", "#d35400", "#3498db"];
               const grouped = {};
-              let downloadedCount = 0;
+              let downloadedSpines = 0;
+              let downloadedCovers = 0;
 
               for (let i = 0; i < data.results.length; i++) {
                 const page = data.results[i];
@@ -141,14 +127,26 @@ jobs:
 
                 const color = props.CorTexto?.rich_text?.[0]?.plain_text || "#ffffff";
 
-                const remoteUrl = extractImageUrl(props);
-                let cover = "";
-                if (remoteUrl) {
+                const spineUrl = getUrlFromProp(props.Lombada || props.lombada || props.Spine || props.spine);
+                const frontUrl = getUrlFromProp(props.Capa || props.capa || props.Cover || props.cover);
+
+                let spine = "";
+                if (spineUrl) {
                   try {
-                    cover = await downloadCover(remoteUrl, page.id);
-                    if (cover) downloadedCount++;
+                    spine = await downloadImage(spineUrl, page.id, "spine");
+                    if (spine) downloadedSpines++;
                   } catch (err) {
                     console.warn(`Erro ao baixar lombada de "${title}":`, err.message);
+                  }
+                }
+
+                let frontCover = "";
+                if (frontUrl) {
+                  try {
+                    frontCover = await downloadImage(frontUrl, page.id, "front");
+                    if (frontCover) downloadedCovers++;
+                  } catch (err) {
+                    console.warn(`Erro ao baixar capa de "${title}":`, err.message);
                   }
                 }
 
@@ -160,7 +158,9 @@ jobs:
                   height: 124 + (i % 5) * 6,
                   bg,
                   color,
-                  cover,
+                  cover: spine,
+                  spine,
+                  frontCover,
                   date
                 });
               }
@@ -174,7 +174,7 @@ jobs:
                 }));
 
               fs.writeFileSync("books.json", JSON.stringify(shelves, null, 2));
-              console.log(`books.json gerado! Anos: ${shelves.length} | Imagens baixadas: ${downloadedCount}`);
+              console.log(`books.json gerado! Anos: ${shelves.length} | Lombadas: ${downloadedSpines} | Capas: ${downloadedCovers}`);
             }
 
             run();
@@ -188,5 +188,5 @@ jobs:
           if [ -d covers ]; then
             git add covers
           fi
-          git diff --staged --quiet || git commit -m "chore: sync books and spines from Notion"
+          git diff --staged --quiet || git commit -m "chore: sync books, spines and covers from Notion"
           git push
