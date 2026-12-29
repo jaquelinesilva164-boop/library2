@@ -2,8 +2,8 @@ name: Sync Notion Books
 
 on:
   schedule:
-    - cron: "0 */6 * * *" # Atualiza automaticamente a cada 6 horas
-  workflow_dispatch: # Permite rodar manualmente pelo botão na aba Actions
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,13 +15,46 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch books from Notion
+      - name: Fetch books and download spines
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
         run: |
           node -e '
             const fs = require("fs");
+            const path = require("path");
+
+            function extFromUrlOrType(url, contentType = "") {
+              const cleanUrl = (url || "").split("?")[0].toLowerCase();
+              const match = cleanUrl.match(/\.(jpg|jpeg|png|webp|gif|avif)$/);
+              if (match) return match[1] === "jpeg" ? "jpg" : match[1];
+              if (contentType.includes("png")) return "png";
+              if (contentType.includes("webp")) return "webp";
+              if (contentType.includes("gif")) return "gif";
+              return "jpg";
+            }
+
+            async function downloadCover(url, pageId) {
+              if (!url) return "";
+              const coversDir = path.join(process.cwd(), "covers");
+              fs.mkdirSync(coversDir, { recursive: true });
+
+              const res = await fetch(url);
+              if (!res.ok) {
+                console.warn(`Falha ao baixar imagem (${res.status}) para ${pageId}`);
+                return "";
+              }
+
+              const ext = extFromUrlOrType(url, res.headers.get("content-type") || "");
+              const safeId = pageId.replace(/[^a-zA-Z0-9_-]/g, "");
+              const fileName = `${safeId}.${ext}`;
+              const filePath = path.join(coversDir, fileName);
+
+              const arrayBuffer = await res.arrayBuffer();
+              fs.writeFileSync(filePath, Buffer.from(arrayBuffer));
+
+              return `./covers/${fileName}`;
+            }
 
             async function run() {
               const res = await fetch(`https://api.notion.com/v1/databases/${process.env.NOTION_DATABASE_ID}/query`, {
@@ -43,14 +76,17 @@ jobs:
               const palette = ["#f4d03f", "#e67e22", "#c0392b", "#27ae60", "#2980b9", "#8e44ad", "#16a085", "#d35400", "#3498db"];
               const grouped = {};
 
-              data.results.forEach((page, i) => {
+              for (let i = 0; i < data.results.length; i++) {
+                const page = data.results[i];
                 const props = page.properties;
 
-                // Pega o título (funciona com qualquer nome de coluna de título)
                 const titleProp = Object.values(props).find(p => p.type === "title");
-                const title = titleProp?.title?.[0]?.plain_text || "Sem título";
+                const title = (titleProp?.title?.map(t => t.plain_text).join("") || "").trim();
 
-                // Pega colunas opcionais (ajusta fácil se os nomes forem diferentes)
+                if (!title || title.toLowerCase() === "new book" || title.toLowerCase() === "sem título") {
+                  continue;
+                }
+
                 const author = props.Autor?.rich_text?.[0]?.plain_text
                   || props.Author?.rich_text?.[0]?.plain_text
                   || props.Autor?.select?.name
@@ -79,6 +115,21 @@ jobs:
 
                 const color = props.CorTexto?.rich_text?.[0]?.plain_text || "#ffffff";
 
+                const lombadaProp = props.Lombada || props.Capa || props.Cover;
+                const remoteUrl = lombadaProp?.url
+                  || lombadaProp?.files?.[0]?.file?.url
+                  || lombadaProp?.files?.[0]?.external?.url
+                  || "";
+
+                let cover = "";
+                if (remoteUrl) {
+                  try {
+                    cover = await downloadCover(remoteUrl, page.id);
+                  } catch (err) {
+                    console.warn(`Erro ao salvar lombada de "${title}":`, err.message);
+                  }
+                }
+
                 if (!grouped[year]) grouped[year] = [];
                 grouped[year].push({
                   title,
@@ -87,9 +138,10 @@ jobs:
                   height: 124 + (i % 5) * 6,
                   bg,
                   color,
+                  cover,
                   date
                 });
-              });
+              }
 
               const shelves = Object.keys(grouped)
                 .sort((a, b) => Number(b) - Number(a))
@@ -100,16 +152,19 @@ jobs:
                 }));
 
               fs.writeFileSync("books.json", JSON.stringify(shelves, null, 2));
-              console.log("books.json gerado com sucesso!", shelves.length, "ano(s).");
+              console.log("books.json e lombadas atualizados com sucesso!", shelves.length, "ano(s).");
             }
 
             run();
           '
 
-      - name: Commit books.json if changed
+      - name: Commit books.json and covers if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add books.json
-          git diff --staged --quiet || git commit -m "chore: sync books from Notion"
+          if [ -d covers ]; then
+            git add covers
+          fi
+          git diff --staged --quiet || git commit -m "chore: sync books and spines from Notion"
           git push
