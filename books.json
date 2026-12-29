@@ -1,0 +1,908 @@
+[
+  {
+    "year": "2026",
+    "goal": 12,
+    "books": [
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "Alguém como nós",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#e67e22",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#c0392b",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#27ae60",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#2980b9",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 124,
+        "bg": "#8e44ad",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 130,
+        "bg": "#16a085",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 136,
+        "bg": "#d35400",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 142,
+        "bg": "#3498db",
+        "color": "#ffffff",
+        "date": "2026"
+      },
+      {
+        "title": "New Book",
+        "author": "",
+        "pages": 250,
+        "height": 148,
+        "bg": "#f4d03f",
+        "color": "#ffffff",
+        "date": "2026"
+      }
+    ]
+  }
+]
